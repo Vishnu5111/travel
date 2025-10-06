@@ -101,10 +101,10 @@ const Contact = () => {
                       <Mail className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-1">Vehicle</h3>
+                      <h3 className="font-bold mb-1">Our Fleet</h3>
                       <p className="text-foreground/80">
-                        Maruti Suzuki Swift<br />
-                        TN 10 AJ 6220
+                        Well-maintained AC & Non-AC<br />
+                        Clean • Comfortable • Reliable
                       </p>
                     </div>
                   </div>
@@ -116,9 +116,9 @@ const Contact = () => {
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-primary mb-3">Service Hours</h3>
                 <p className="text-foreground/80 leading-relaxed">
-                  <strong>Morning:</strong> 6:00 AM - 1:00 PM<br />
-                  <strong>Evening:</strong> 4:00 PM - 9:00 PM<br />
-                  <span className="text-sm text-muted-foreground">Available 7 days a week</span>
+                  <strong>Available 24/7</strong><br />
+                  Flexible timings tailored to your journey<br />
+                  <span className="text-sm text-muted-foreground">Free pickup within 1km</span>
                 </p>
               </CardContent>
             </Card>

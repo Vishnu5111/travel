@@ -2,54 +2,123 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useState, FormEvent } from "react";
 import { toast } from "sonner";
-import { Calendar, Clock, Users, MapPin } from "lucide-react";
+import { Calendar, MapPin, Car, Users, Clock } from "lucide-react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import bookSidebar from "@/assets/book-sidebar.jpg";
 
 const Book = () => {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [packageType, setPackageType] = useState<string>("");
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    pickup: "",
-    destination: "",
-    passengers: "1",
-    time: "",
-  });
+  // Temple Trips State
+  const [templePackage, setTemplePackage] = useState<"full" | "half">("full");
+  const [templeDate, setTempleDate] = useState<Date | null>(null);
+  const [templeName, setTempleName] = useState("");
+  const [templePhone, setTemplePhone] = useState("");
+
+  // Custom & Tourism State
+  const [customRange, setCustomRange] = useState<"under200" | "over200">("under200");
+  const [customDate, setCustomDate] = useState<Date | null>(null);
+  const [customName, setCustomName] = useState("");
+  const [customPhone, setCustomPhone] = useState("");
+  const [customPickup, setCustomPickup] = useState("");
+  const [customDrop, setCustomDrop] = useState("");
+  const [customKm, setCustomKm] = useState("");
+
+  // Local Trips State
+  const [localDate, setLocalDate] = useState<Date | null>(null);
+  const [localName, setLocalName] = useState("");
+  const [localPhone, setLocalPhone] = useState("");
+  const [localDuration, setLocalDuration] = useState("");
+  const [localPickup, setLocalPickup] = useState("");
+  const [localDrop, setLocalDrop] = useState("");
 
   const templeDestinations = [
     { name: "Vaitheeswaran Koil", timing: "6 AM - 1 PM & 4 PM - 9 PM" },
+    { name: "Thirunallar Koil", timing: "6 AM - 1 PM & 4 PM - 9 PM" },
     { name: "Thiruvarur Temple", timing: "Custom Timing" },
     { name: "Kumbakonam Temples", timing: "Full Day Available" },
     { name: "Chidambaram Temple", timing: "Custom Timing" },
   ];
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleTempleSubmit = (e: FormEvent) => {
     e.preventDefault();
     
-    if (!selectedDate || !packageType || !formData.name || !formData.phone || !formData.destination) {
+    if (!templeDate || !templeName || !templePhone) {
       toast.error("Please fill in all required fields");
       return;
     }
 
+    const price = templePackage === "full" ? "₹3549" : "₹1799";
+    const duration = templePackage === "full" ? "12 hours" : "6 hours";
+    
     const bookingDetails = `
-*New Booking Request*
+*Temple Trip Booking*
 
-📅 Date: ${selectedDate.toLocaleDateString()}
-⏰ Time: ${formData.time || "Not specified"}
-🚗 Package: ${packageType}
-📍 Destination: ${formData.destination}
-📍 Pickup: ${formData.pickup || "Mayiladuthurai"}
-👤 Name: ${formData.name}
-📞 Phone: ${formData.phone}
-${formData.email ? `📧 Email: ${formData.email}` : ""}
-👥 Passengers: ${formData.passengers}
+📅 Date: ${templeDate.toLocaleDateString()}
+🎫 Package: ${duration} - ${price}
+👤 Name: ${templeName}
+📞 Phone: ${templePhone}
+    `.trim();
+
+    const whatsappUrl = `https://wa.me/918778072747?text=${encodeURIComponent(bookingDetails)}`;
+    window.open(whatsappUrl, "_blank");
+    
+    toast.success("Redirecting to WhatsApp to confirm your booking!");
+  };
+
+  const handleCustomSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    
+    if (!customDate || !customName || !customPhone || !customPickup || !customDrop || !customKm) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    const range = customRange === "under200" ? "Up to 200 km" : "Above 200 km";
+    const estimatedPrice = `₹${parseInt(customKm) * 20}`;
+    
+    const bookingDetails = `
+*Custom & Tourism Booking*
+
+📅 Date: ${customDate.toLocaleDateString()}
+🚗 Distance Range: ${range}
+📏 Estimated KM: ${customKm} km
+💰 Estimated Quote: ${estimatedPrice} (Custom Pricing)
+📍 Pickup: ${customPickup}
+📍 Drop: ${customDrop}
+👤 Name: ${customName}
+📞 Phone: ${customPhone}
+    `.trim();
+
+    const whatsappUrl = `https://wa.me/918778072747?text=${encodeURIComponent(bookingDetails)}`;
+    window.open(whatsappUrl, "_blank");
+    
+    toast.success("Redirecting to WhatsApp for custom quote!");
+  };
+
+  const handleLocalSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    
+    if (!localDate || !localName || !localPhone || !localDuration || !localPickup || !localDrop) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    const estimatedPrice = `₹${parseInt(localDuration) * 500}`;
+    
+    const bookingDetails = `
+*Local Trip Booking*
+
+📅 Date: ${localDate.toLocaleDateString()}
+⏰ Duration: ${localDuration} hours
+💰 Estimated Price: ${estimatedPrice} (₹500/hour)
+📍 Pickup: ${localPickup}
+📍 Drop: ${localDrop}
+👤 Name: ${localName}
+📞 Phone: ${localPhone}
     `.trim();
 
     const whatsappUrl = `https://wa.me/918778072747?text=${encodeURIComponent(bookingDetails)}`;
@@ -68,170 +137,376 @@ ${formData.email ? `📧 Email: ${formData.email}` : ""}
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 container mx-auto px-4 text-center fade-in">
           <h1 className="hero-title text-white mb-4">Book Your Divine Journey</h1>
-          <p className="text-xl text-white/95 playfair italic">Reserve your comfortable travel today</p>
+          <p className="text-xl text-white/95 playfair italic">Choose your perfect travel package</p>
         </div>
       </section>
 
-      {/* Booking Form */}
+      {/* Booking Tabs */}
       <section className="py-12 container mx-auto px-4 -mt-12">
         <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {/* Main Booking Form */}
-          <Card className="md:col-span-2 shadow-xl fade-in-up">
-            <CardContent className="p-8">
-              <h2 className="text-3xl font-bold text-primary mb-6">Reservation Details</h2>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Date and Package Type */}
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label>Select Date *</Label>
-                    <div className="relative">
-                      <Calendar className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
-                      <DatePicker
-                        selected={selectedDate}
-                        onChange={(date: Date | null) => setSelectedDate(date)}
-                        minDate={new Date()}
-                        dateFormat="dd/MM/yyyy"
-                        placeholderText="Pick a date"
-                        className="w-full pl-10 pr-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-                      />
+          {/* Main Booking Tabs */}
+          <div className="md:col-span-2">
+            <Tabs defaultValue="temple" className="w-full">
+              <TabsList className="grid w-full grid-cols-3 mb-8">
+                <TabsTrigger value="temple" className="text-sm md:text-base">
+                  <Calendar className="w-4 h-4 mr-2" />
+                  Temple Trips
+                </TabsTrigger>
+                <TabsTrigger value="custom" className="text-sm md:text-base">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Custom & Tourism
+                </TabsTrigger>
+                <TabsTrigger value="local" className="text-sm md:text-base">
+                  <Car className="w-4 h-4 mr-2" />
+                  Local Trips
+                </TabsTrigger>
+              </TabsList>
+
+              {/* Temple Trips Tab */}
+              <TabsContent value="temple">
+                <Card className="shadow-xl fade-in-up">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Calendar className="w-8 h-8 text-secondary" />
+                      <h2 className="text-3xl font-bold text-primary">Temple Trips</h2>
                     </div>
-                  </div>
+                    
+                    <form onSubmit={handleTempleSubmit} className="space-y-6">
+                      {/* Package Selection */}
+                      <div>
+                        <Label className="text-lg font-semibold mb-4 block">Select Package *</Label>
+                        <RadioGroup value={templePackage} onValueChange={(val) => setTemplePackage(val as "full" | "half")}>
+                          <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-secondary/5 transition-colors">
+                            <RadioGroupItem value="full" id="full" />
+                            <Label htmlFor="full" className="flex-1 cursor-pointer">
+                              <span className="font-bold text-lg">Full Day Trip</span>
+                              <span className="block text-sm text-muted-foreground">12 hours - ₹3549</span>
+                            </Label>
+                          </div>
+                          <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-secondary/5 transition-colors">
+                            <RadioGroupItem value="half" id="half" />
+                            <Label htmlFor="half" className="flex-1 cursor-pointer">
+                              <span className="font-bold text-lg">Half Day Trip</span>
+                              <span className="block text-sm text-muted-foreground">6 hours - ₹1799</span>
+                            </Label>
+                          </div>
+                        </RadioGroup>
+                      </div>
 
-                  <div>
-                    <Label htmlFor="time">Preferred Time *</Label>
-                    <div className="relative">
-                      <Clock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
-                      <Input
-                        id="time"
-                        type="time"
-                        value={formData.time}
-                        onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                        className="pl-10"
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
+                      {/* Date */}
+                      <div>
+                        <Label>Select Date *</Label>
+                        <div className="relative">
+                          <Calendar className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
+                          <DatePicker
+                            selected={templeDate}
+                            onChange={(date: Date | null) => setTempleDate(date)}
+                            minDate={new Date()}
+                            dateFormat="dd/MM/yyyy"
+                            placeholderText="Pick a date"
+                            className="w-full pl-10 pr-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+                          />
+                        </div>
+                      </div>
 
-                <div>
-                  <Label htmlFor="package">Package Type *</Label>
-                  <Select value={packageType} onValueChange={setPackageType} required>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a package" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="temple">Temple Tour</SelectItem>
-                      <SelectItem value="tourism">Tourism Package</SelectItem>
-                      <SelectItem value="custom">Custom Trip</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+                      {/* Contact Details */}
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="temple-name">Your Name *</Label>
+                          <Input
+                            id="temple-name"
+                            value={templeName}
+                            onChange={(e) => setTempleName(e.target.value)}
+                            placeholder="Full name"
+                            required
+                          />
+                        </div>
 
-                {/* Destination and Pickup */}
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="destination">Destination *</Label>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
-                      <Input
-                        id="destination"
-                        value={formData.destination}
-                        onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                        placeholder="e.g., Vaitheeswaran Koil"
-                        className="pl-10"
-                        required
-                      />
-                    </div>
-                  </div>
+                        <div>
+                          <Label htmlFor="temple-phone">Phone Number *</Label>
+                          <Input
+                            id="temple-phone"
+                            type="tel"
+                            value={templePhone}
+                            onChange={(e) => setTemplePhone(e.target.value)}
+                            placeholder="+91 XXXXXXXXXX"
+                            required
+                          />
+                        </div>
+                      </div>
 
-                  <div>
-                    <Label htmlFor="pickup">Pickup Location</Label>
-                    <Input
-                      id="pickup"
-                      value={formData.pickup}
-                      onChange={(e) => setFormData({ ...formData, pickup: e.target.value })}
-                      placeholder="Mayiladuthurai (default)"
-                    />
-                  </div>
-                </div>
-
-                {/* Contact Details */}
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="name">Your Name *</Label>
-                    <Input
-                      id="name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Full name"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="phone">Phone Number *</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="10-digit number"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="email">Email (Optional)</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your@email.com"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="passengers">Number of Passengers</Label>
-                    <div className="relative">
-                      <Users className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
-                      <Select
-                        value={formData.passengers}
-                        onValueChange={(value) => setFormData({ ...formData, passengers: value })}
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
                       >
-                        <SelectTrigger className="pl-10">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1">1 Passenger</SelectItem>
-                          <SelectItem value="2">2 Passengers</SelectItem>
-                          <SelectItem value="3">3 Passengers</SelectItem>
-                          <SelectItem value="4">4 Passengers</SelectItem>
-                        </SelectContent>
-                      </Select>
+                        Book Temple Trip via WhatsApp
+                      </Button>
+                      
+                      <p className="text-sm text-center text-muted-foreground">
+                        Final pricing and confirmation via WhatsApp
+                      </p>
+                    </form>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Custom & Tourism Tab */}
+              <TabsContent value="custom">
+                <Card className="shadow-xl fade-in-up">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <MapPin className="w-8 h-8 text-secondary" />
+                      <h2 className="text-3xl font-bold text-primary">Custom & Tourism</h2>
                     </div>
-                  </div>
-                </div>
+                    
+                    <form onSubmit={handleCustomSubmit} className="space-y-6">
+                      {/* Distance Range */}
+                      <div>
+                        <Label className="text-lg font-semibold mb-4 block">Distance Range *</Label>
+                        <RadioGroup value={customRange} onValueChange={(val) => setCustomRange(val as "under200" | "over200")}>
+                          <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-secondary/5 transition-colors">
+                            <RadioGroupItem value="under200" id="under200" />
+                            <Label htmlFor="under200" className="flex-1 cursor-pointer">
+                              <span className="font-bold text-lg">Up to 200 km</span>
+                              <span className="block text-sm text-muted-foreground">Custom Pricing</span>
+                            </Label>
+                          </div>
+                          <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-secondary/5 transition-colors">
+                            <RadioGroupItem value="over200" id="over200" />
+                            <Label htmlFor="over200" className="flex-1 cursor-pointer">
+                              <span className="font-bold text-lg">Above 200 km</span>
+                              <span className="block text-sm text-muted-foreground">Custom Pricing</span>
+                            </Label>
+                          </div>
+                        </RadioGroup>
+                      </div>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
-                >
-                  Confirm Booking via WhatsApp
-                </Button>
-                
-                <p className="text-sm text-center text-muted-foreground">
-                  You'll be redirected to WhatsApp to finalize your booking
-                </p>
-              </form>
-            </CardContent>
-          </Card>
+                      {/* Date */}
+                      <div>
+                        <Label>Travel Date *</Label>
+                        <div className="relative">
+                          <Calendar className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
+                          <DatePicker
+                            selected={customDate}
+                            onChange={(date: Date | null) => setCustomDate(date)}
+                            minDate={new Date()}
+                            dateFormat="dd/MM/yyyy"
+                            placeholderText="Pick a date"
+                            className="w-full pl-10 pr-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+                          />
+                        </div>
+                      </div>
 
-          {/* Sidebar - Temple Timings */}
+                      {/* Locations & Distance */}
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="custom-pickup">Pickup Location *</Label>
+                          <Input
+                            id="custom-pickup"
+                            value={customPickup}
+                            onChange={(e) => setCustomPickup(e.target.value)}
+                            placeholder="e.g., Mayiladuthurai"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <Label htmlFor="custom-drop">Drop Location *</Label>
+                          <Input
+                            id="custom-drop"
+                            value={customDrop}
+                            onChange={(e) => setCustomDrop(e.target.value)}
+                            placeholder="e.g., Kumbakonam"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="custom-km">Estimated Distance (KM) *</Label>
+                        <Input
+                          id="custom-km"
+                          type="number"
+                          min="1"
+                          value={customKm}
+                          onChange={(e) => setCustomKm(e.target.value)}
+                          placeholder="Enter approximate distance"
+                          required
+                        />
+                        {customKm && (
+                          <p className="text-sm text-primary mt-2">
+                            Estimated Quote: ₹{parseInt(customKm) * 20} (Base rate: ₹20/km)
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Contact Details */}
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="custom-name">Your Name *</Label>
+                          <Input
+                            id="custom-name"
+                            value={customName}
+                            onChange={(e) => setCustomName(e.target.value)}
+                            placeholder="Full name"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <Label htmlFor="custom-phone">Phone Number *</Label>
+                          <Input
+                            id="custom-phone"
+                            type="tel"
+                            value={customPhone}
+                            onChange={(e) => setCustomPhone(e.target.value)}
+                            placeholder="+91 XXXXXXXXXX"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
+                      >
+                        Get Custom Quote via WhatsApp
+                      </Button>
+                      
+                      <p className="text-sm text-center text-muted-foreground">
+                        Contact for custom pricing details
+                      </p>
+                    </form>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Local Trips Tab */}
+              <TabsContent value="local">
+                <Card className="shadow-xl fade-in-up">
+                  <CardContent className="p-8">
+                    <div className="flex items-center gap-3 mb-6">
+                      <Car className="w-8 h-8 text-secondary" />
+                      <h2 className="text-3xl font-bold text-primary">Local Trips</h2>
+                    </div>
+                    
+                    <div className="bg-secondary/10 p-4 rounded-lg mb-6">
+                      <p className="font-semibold text-lg">Up to 50 km - ₹500/hour</p>
+                      <p className="text-sm text-muted-foreground">Perfect for short local journeys</p>
+                    </div>
+                    
+                    <form onSubmit={handleLocalSubmit} className="space-y-6">
+                      {/* Date */}
+                      <div>
+                        <Label>Travel Date *</Label>
+                        <div className="relative">
+                          <Calendar className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
+                          <DatePicker
+                            selected={localDate}
+                            onChange={(date: Date | null) => setLocalDate(date)}
+                            minDate={new Date()}
+                            dateFormat="dd/MM/yyyy"
+                            placeholderText="Pick a date"
+                            className="w-full pl-10 pr-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="local-duration">Duration (Hours) *</Label>
+                        <div className="relative">
+                          <Clock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground z-10" />
+                          <Input
+                            id="local-duration"
+                            type="number"
+                            min="1"
+                            max="8"
+                            value={localDuration}
+                            onChange={(e) => setLocalDuration(e.target.value)}
+                            placeholder="e.g., 4"
+                            className="pl-10"
+                            required
+                          />
+                        </div>
+                        {localDuration && (
+                          <p className="text-sm text-primary mt-2">
+                            Estimated Price: ₹{parseInt(localDuration) * 500} ({localDuration} hours × ₹500)
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Locations */}
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="local-pickup">Pickup Location *</Label>
+                          <Input
+                            id="local-pickup"
+                            value={localPickup}
+                            onChange={(e) => setLocalPickup(e.target.value)}
+                            placeholder="Starting point"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <Label htmlFor="local-drop">Drop Location *</Label>
+                          <Input
+                            id="local-drop"
+                            value={localDrop}
+                            onChange={(e) => setLocalDrop(e.target.value)}
+                            placeholder="Destination"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      {/* Contact Details */}
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="local-name">Your Name *</Label>
+                          <Input
+                            id="local-name"
+                            value={localName}
+                            onChange={(e) => setLocalName(e.target.value)}
+                            placeholder="Full name"
+                            required
+                          />
+                        </div>
+
+                        <div>
+                          <Label htmlFor="local-phone">Phone Number *</Label>
+                          <Input
+                            id="local-phone"
+                            type="tel"
+                            value={localPhone}
+                            onChange={(e) => setLocalPhone(e.target.value)}
+                            placeholder="+91 XXXXXXXXXX"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        size="lg"
+                        className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
+                      >
+                        Book Local Trip via WhatsApp
+                      </Button>
+                      
+                      <p className="text-sm text-center text-muted-foreground">
+                        Final pricing confirmed via WhatsApp
+                      </p>
+                    </form>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          {/* Sidebar */}
           <div className="space-y-6 fade-in-up" style={{ animationDelay: "0.2s" }}>
             <Card className="shadow-lg">
               <CardContent className="p-6">
@@ -241,7 +516,6 @@ ${formData.email ? `📧 Email: ${formData.email}` : ""}
                     <div
                       key={index}
                       className="p-3 bg-muted/50 rounded-lg hover:bg-muted transition-colors cursor-pointer"
-                      onClick={() => setFormData({ ...formData, destination: temple.name })}
                     >
                       <h4 className="font-medium">{temple.name}</h4>
                       <p className="text-sm text-muted-foreground">{temple.timing}</p>
@@ -253,14 +527,36 @@ ${formData.email ? `📧 Email: ${formData.email}` : ""}
 
             <Card className="shadow-lg bg-secondary/5">
               <CardContent className="p-6">
-                <h3 className="text-xl font-bold text-primary mb-3">Our Vehicle</h3>
-                <img src={bookSidebar} alt="Our vehicle" className="rounded-lg mb-3 w-full" />
+                <h3 className="text-xl font-bold text-primary mb-3">Our Fleet</h3>
+                <img src={bookSidebar} alt="Our fleet" className="rounded-lg mb-3 w-full" />
                 <p className="text-sm text-foreground/80">
-                  <strong>Maruti Suzuki Swift</strong><br />
-                  TN 10 AJ 6220<br />
-                  Air-conditioned • Clean • Comfortable<br />
-                  Up to 4 passengers
+                  <strong>Well-Maintained Vehicles</strong><br />
+                  AC & Non-AC Options<br />
+                  Clean • Comfortable • Reliable<br />
+                  Available 24/7 for your convenience
                 </p>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-lg bg-primary/5">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-primary mb-3">
+                  <Users className="w-5 h-5 inline mr-2" />
+                  Waiting Charges
+                </h3>
+                <div className="space-y-2 text-sm">
+                  <p className="flex justify-between">
+                    <span>Up to 3 hours:</span>
+                    <span className="font-semibold">₹100</span>
+                  </p>
+                  <p className="flex justify-between">
+                    <span>Up to 6 hours:</span>
+                    <span className="font-semibold">₹200</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-2">
+                    * Free pickup within 1km
+                  </p>
+                </div>
               </CardContent>
             </Card>
           </div>

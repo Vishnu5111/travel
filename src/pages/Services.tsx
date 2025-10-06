@@ -12,13 +12,13 @@ const Services = () => {
     },
     {
       icon: Clock,
-      title: "Flexible Timings",
-      description: "Available 6 AM to 1 PM and 4 PM to 9 PM. Custom packages tailored to your schedule and requirements.",
+      title: "24/7 Availability",
+      description: "Available 24/7 for your convenience, with flexible timings tailored to your journey. Free pickup within 1km | Waiting charges: ₹100 for up to 3 hours, ₹200 for up to 6 hours.",
     },
     {
       icon: Users,
       title: "Comfortable Travel",
-      description: "Air-conditioned Maruti Suzuki Swift accommodating up to 4 passengers with ample luggage space.",
+      description: "Our well-maintained fleet of clean AC and non-AC vehicles, ensuring comfort for every trip with ample luggage space.",
     },
     {
       icon: Star,

@@ -34,10 +34,9 @@ const Home = () => {
               <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Car className="w-8 h-8 text-secondary" />
               </div>
-              <h2 className="text-2xl font-bold text-primary mb-3">Premium Vehicle</h2>
+              <h2 className="text-2xl font-bold text-primary mb-3">Comfortable Fleet</h2>
               <p className="text-foreground/80 leading-relaxed">
-                Travel in comfort with our well-maintained white Maruti Suzuki Swift (TN 10 AJ 6220). 
-                Clean, air-conditioned, and perfect for Tamil Nadu's roads.
+                Travel in our well-maintained fleet of clean AC and non-AC vehicles, ensuring comfort for every trip across Tamil Nadu's roads.
               </p>
             </CardContent>
           </Card>
@@ -60,10 +59,9 @@ const Home = () => {
               <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="w-8 h-8 text-secondary" />
               </div>
-              <h2 className="text-2xl font-bold text-primary mb-3">Flexible Timings</h2>
+              <h2 className="text-2xl font-bold text-primary mb-3">24/7 Availability</h2>
               <p className="text-foreground/80 leading-relaxed">
-                Available from 6 AM to 9 PM with customizable packages. Morning temple visits or 
-                full-day tourism - we adapt to your schedule.
+                Available 24/7 for your convenience, with flexible timings tailored to your journey. Morning temple visits or full-day tourism - we adapt to your schedule.
               </p>
             </CardContent>
           </Card>

@@ -19,20 +19,20 @@ const About = () => {
         <div className="bg-card p-8 md:p-12 rounded-lg shadow-md">
           <p className="text-lg leading-relaxed text-foreground mb-6 text-justify">
             Little Krishna Travels is a good option for travellers and tourists looking out for 
-            travelling from Mayiladuthurai which is located in Tamil Nadu. Now the travel with 
-            the single vehicle Maruti Suzuki Swift - TN 10 AJ 6220. We specialize in temple tours 
-            to sacred destinations like Vaitheeswaran Koil, Thiruvarur, Kumbakonam, and various 
-            tourism spots across the region. Our service ensures comfortable, air-conditioned 
-            journeys with flexible timings to suit your pilgrimage or sightseeing needs.
+            travelling from Mayiladuthurai which is located in the same city. We operate our 
+            well-maintained fleet of clean AC and non-AC vehicles, ensuring comfort for every trip. 
+            We specialize in temple tours to sacred destinations like Vaitheeswaran Koil, Thiruvarur, 
+            Kumbakonam, and various tourism spots across the region with comfortable journeys to suit 
+            your pilgrimage or sightseeing needs.
           </p>
           
           <p className="text-lg leading-relaxed text-foreground mb-8 text-justify">
             From all the travels in Mayiladuthurai, Little Krishna Travels is very much popular 
-            among the tourists. A smooth pick-up/drop-off process, flexible policies, and friendly 
-            management garner great customer satisfaction. We pride ourselves on punctuality, 
-            cleanliness of our vehicle, and local knowledge that enhances your travel experience. 
-            Whether you're seeking divine blessings at ancient temples or exploring the cultural 
-            heritage of Tamil Nadu, we are your trusted companion for a seamless journey.
+            among the tourists. Available 24/7 for your convenience, our smooth pick-up/drop-off process, 
+            flexible policies and friendly management garner great customer satisfaction. We pride 
+            ourselves on punctuality, vehicle cleanliness, and local knowledge that enhances your 
+            travel experience. Whether you're seeking divine blessings at ancient temples or exploring 
+            the cultural heritage of Tamil Nadu, we are your trusted companion for a seamless journey.
           </p>
 
           <div className="text-center">
