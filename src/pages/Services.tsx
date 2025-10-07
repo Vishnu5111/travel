@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { MapPin, Clock, Users, Star } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Services = () => {
   const services = [
@@ -30,34 +31,45 @@ const Services = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-b from-background to-muted text-center">
-        <div className="container mx-auto px-4 fade-in">
-          <h1 className="hero-title text-primary mb-4">Our Services</h1>
-          <p className="text-xl text-foreground/80 max-w-2xl mx-auto playfair italic">
+      <section className="py-20 hero-gradient text-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="container mx-auto px-4"
+        >
+          <h1 className="text-5xl md:text-6xl font-bold text-primary uppercase mb-4">Our Services</h1>
+          <p className="text-lg italic text-gray-700 max-w-2xl mx-auto playfair">
             Comprehensive travel solutions from Mayiladuthurai
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-16 container mx-auto px-4">
+      <section className="py-10 px-5 max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
-              <Card
+              <motion.div
                 key={index}
-                className="fade-in-up shadow-lg hover:shadow-xl transition-all hover:-translate-y-1"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
               >
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
-                    <Icon className="w-8 h-8 text-secondary" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-primary mb-3">{service.title}</h3>
-                  <p className="text-foreground/80 leading-relaxed">{service.description}</p>
-                </CardContent>
-              </Card>
+                <Card className="card-shadow hover:shadow-xl transition-all hover:-translate-y-1 h-full">
+                  <CardContent className="p-8">
+                    <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
+                      <Icon className="w-8 h-8 text-secondary" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-primary mb-3 gold-border-bottom pb-2 inline-block">
+                      {service.title}
+                    </h3>
+                    <p className="text-base leading-relaxed text-foreground/80 mt-3">{service.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
             );
           })}
         </div>

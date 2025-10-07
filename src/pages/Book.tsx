@@ -10,6 +10,7 @@ import { Calendar, MapPin, Car, Users, Clock } from "lucide-react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import bookSidebar from "@/assets/book-sidebar.jpg";
+import { motion } from "framer-motion";
 
 const Book = () => {
   // Temple Trips State
@@ -131,14 +132,23 @@ const Book = () => {
     <div className="min-h-screen">
       {/* Hero */}
       <section
-        className="relative py-24 bg-cover bg-center"
+        className="relative py-24 h-[60vh] flex items-center justify-center bg-cover bg-center"
         style={{ backgroundImage: `url(${bookSidebar})` }}
       >
         <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 container mx-auto px-4 text-center fade-in">
-          <h1 className="hero-title text-white mb-4">Book Your Divine Journey</h1>
-          <p className="text-xl text-white/95 playfair italic">Choose your perfect travel package</p>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="relative z-10 container mx-auto px-4 text-center"
+        >
+          <h1 className="text-5xl md:text-6xl font-bold text-white uppercase mb-4">
+            Book Your Divine Journey
+          </h1>
+          <p className="text-lg md:text-xl text-white/95 playfair italic">
+            Choose your perfect travel package
+          </p>
+        </motion.div>
       </section>
 
       {/* Booking Tabs */}

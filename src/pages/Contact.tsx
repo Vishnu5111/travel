@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useState, FormEvent } from "react";
 import { toast } from "sonner";
+import { motion } from "framer-motion";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -36,23 +37,36 @@ const Contact = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="py-20 bg-gradient-to-b from-background to-muted text-center">
-        <div className="container mx-auto px-4 fade-in">
-          <h1 className="hero-title text-primary mb-4">Get in Touch</h1>
-          <p className="text-xl text-foreground/80 max-w-2xl mx-auto playfair italic">
+      <section className="py-20 hero-gradient text-center h-[60vh] flex items-center justify-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="container mx-auto px-4"
+        >
+          <h1 className="text-5xl md:text-6xl font-bold text-primary uppercase mb-4">Get in Touch</h1>
+          <p className="text-lg italic text-gray-700 max-w-2xl mx-auto playfair">
             We're here to make your journey memorable
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* Contact Content */}
-      <section className="py-16 container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <section className="py-10 px-5 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12">
           {/* Contact Info */}
-          <div className="space-y-6 fade-in">
-            <Card className="shadow-lg">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="space-y-6"
+          >
+            <Card className="card-shadow">
               <CardContent className="p-6">
-                <h2 className="text-2xl font-bold text-primary mb-6">Contact Information</h2>
+                <h2 className="text-2xl font-bold text-primary mb-6 gold-border-bottom pb-2 inline-block">
+                  Contact Information
+                </h2>
                 
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">
@@ -60,8 +74,8 @@ const Contact = () => {
                       <Phone className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-1">Phone</h3>
-                      <a href="tel:8778072747" className="text-foreground/80 hover:text-secondary transition-colors">
+                      <h3 className="font-bold mb-1 text-base">Phone</h3>
+                      <a href="tel:8778072747" className="text-base text-foreground/80 hover:text-secondary transition-colors">
                         8778072747
                       </a>
                     </div>
@@ -72,12 +86,12 @@ const Contact = () => {
                       <MessageCircle className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-1">WhatsApp</h3>
+                      <h3 className="font-bold mb-1 text-base">WhatsApp</h3>
                       <a 
                         href="https://wa.me/918778072747" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="text-foreground/80 hover:text-secondary transition-colors"
+                        className="text-base text-foreground/80 hover:text-secondary transition-colors"
                       >
                         Chat with us on WhatsApp
                       </a>
@@ -89,8 +103,8 @@ const Contact = () => {
                       <MapPin className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-1">Location</h3>
-                      <p className="text-foreground/80">
+                      <h3 className="font-bold mb-1 text-base">Location</h3>
+                      <p className="text-base text-foreground/80">
                         Mayiladuthurai, Tamil Nadu
                       </p>
                     </div>
@@ -101,8 +115,8 @@ const Contact = () => {
                       <Mail className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold mb-1">Our Fleet</h3>
-                      <p className="text-foreground/80">
+                      <h3 className="font-bold mb-1 text-base">Our Fleet</h3>
+                      <p className="text-base text-foreground/80">
                         Well-maintained AC & Non-AC<br />
                         Clean • Comfortable • Reliable
                       </p>
@@ -112,83 +126,92 @@ const Contact = () => {
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg bg-secondary/5">
+            <Card className="card-shadow bg-secondary/5">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold text-primary mb-3">Service Hours</h3>
-                <p className="text-foreground/80 leading-relaxed">
+                <p className="text-base text-foreground/80 leading-relaxed">
                   <strong>Available 24/7</strong><br />
                   Flexible timings tailored to your journey<br />
                   <span className="text-sm text-muted-foreground">Free pickup within 1km</span>
                 </p>
               </CardContent>
             </Card>
-          </div>
+          </motion.div>
 
           {/* Contact Form */}
-          <Card className="shadow-lg fade-in-up">
-            <CardContent className="p-8">
-              <h2 className="text-2xl font-bold text-primary mb-6">Send us a Message</h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Name *</Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <Card className="card-shadow">
+              <CardContent className="p-8">
+                <h2 className="text-2xl font-bold text-primary mb-6 gold-border-bottom pb-2 inline-block">
+                  Send us a Message
+                </h2>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div>
+                    <Label htmlFor="name">Name *</Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder="Your name"
+                      required
+                    />
+                  </div>
 
-                <div>
-                  <Label htmlFor="phone">Phone *</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="Your phone number"
-                    required
-                  />
-                </div>
+                  <div>
+                    <Label htmlFor="phone">Phone *</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="Your phone number"
+                      required
+                    />
+                  </div>
 
-                <div>
-                  <Label htmlFor="email">Email (Optional)</Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="your@email.com"
-                  />
-                </div>
+                  <div>
+                    <Label htmlFor="email">Email (Optional)</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="your@email.com"
+                    />
+                  </div>
 
-                <div>
-                  <Label htmlFor="message">Message *</Label>
-                  <Textarea
-                    id="message"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us about your travel plans..."
-                    rows={5}
-                    required
-                  />
-                </div>
+                  <div>
+                    <Label htmlFor="message">Message *</Label>
+                    <Textarea
+                      id="message"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Tell us about your travel plans..."
+                      rows={5}
+                      required
+                    />
+                  </div>
 
-                <Button 
-                  type="submit" 
-                  className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
-                  size="lg"
-                >
-                  Send via WhatsApp
-                </Button>
-                
-                <p className="text-sm text-center text-muted-foreground">
-                  This will open WhatsApp with your message pre-filled
-                </p>
-              </form>
-            </CardContent>
-          </Card>
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground"
+                    size="lg"
+                  >
+                    Send via WhatsApp
+                  </Button>
+                  
+                  <p className="text-sm text-center text-muted-foreground">
+                    This will open WhatsApp with your message pre-filled
+                  </p>
+                </form>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </section>
     </div>

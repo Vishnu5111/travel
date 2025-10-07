@@ -43,6 +43,9 @@ All colors MUST be HSL.
     --hero-overlay: 0 0% 0% / 0.4;
     --shadow-elegant: 0 2px 4px rgba(0, 0, 0, 0.1);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Radial gradient for heroes */
+    --gradient-radial: radial-gradient(circle at center, hsl(60 56% 91%), hsl(48 50% 96%));
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,11 +103,17 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
     font-family: 'Roboto', sans-serif;
+    font-size: 18px;
     line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
+  }
+  
+  h2 {
+    font-size: 24px;
+    @apply text-primary;
   }
 }
 
@@ -129,6 +138,18 @@ All colors MUST be HSL.
 
   .playfair {
     font-family: 'Playfair Display', serif;
+  }
+  
+  .hero-gradient {
+    background: radial-gradient(circle at center, hsl(60 56% 91%), hsl(48 50% 96%));
+  }
+  
+  .card-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .gold-border-bottom {
+    @apply border-b-2 border-primary;
   }
 }
 

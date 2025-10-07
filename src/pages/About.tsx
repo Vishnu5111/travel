@@ -1,23 +1,35 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const About = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section - Simple, centered, no background image */}
-      <section className="py-20 bg-background text-center">
-        <div className="container mx-auto px-4 fade-in">
-          <h1 className="hero-title text-primary mb-4 tracking-wider">
+      <section className="py-20 hero-gradient text-center h-[60vh] flex items-center justify-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="container mx-auto px-4"
+        >
+          <h1 className="text-5xl md:text-6xl font-bold text-primary uppercase mb-4 tracking-wide">
             EXPLORE OUR SEAMLESS TRAVELS
           </h1>
-          <p className="playfair text-xl text-foreground/70 italic">About Us...</p>
-        </div>
+          <p className="playfair text-lg italic text-gray-700">About Us...</p>
+        </motion.div>
       </section>
 
       {/* Main Content - Exact mirror of reference style */}
-      <section className="py-12 container mx-auto px-4 max-w-4xl fade-in-up">
-        <div className="bg-card p-8 md:p-12 rounded-lg shadow-md">
-          <p className="text-lg leading-relaxed text-foreground mb-6 text-justify">
+      <section className="py-10 px-5 max-w-4xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="bg-card p-8 md:p-12 rounded-lg card-shadow"
+        >
+          <p className="text-base leading-relaxed text-foreground mb-6 text-justify">
             Little Krishna Travels is a good option for travellers and tourists looking out for 
             travelling from Mayiladuthurai which is located in the same city. We operate our 
             well-maintained fleet of clean AC and non-AC vehicles, ensuring comfort for every trip. 
@@ -26,7 +38,7 @@ const About = () => {
             your pilgrimage or sightseeing needs.
           </p>
           
-          <p className="text-lg leading-relaxed text-foreground mb-8 text-justify">
+          <p className="text-base leading-relaxed text-foreground mb-8 text-justify">
             From all the travels in Mayiladuthurai, Little Krishna Travels is very much popular 
             among the tourists. Available 24/7 for your convenience, our smooth pick-up/drop-off process, 
             flexible policies and friendly management garner great customer satisfaction. We pride 
@@ -45,7 +57,7 @@ const About = () => {
               </Button>
             </Link>
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );
