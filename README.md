@@ -1,65 +1,63 @@
-# Little Krishna Travels 🚗
+# Little Krishna Travels - Divine Journey Booking Platform
 
-A serene, elegant booking platform for temple tours and travel services from Mayiladuthurai. Built with modern web technologies featuring a beautiful beige and gold design theme inspired by divine journeys.
-
-## 🌟 Live Demo
-
-**Production URL**: https://lovable.dev/projects/c7510bc7-a3d1-4264-90ab-9fe68c7e2ab3
-
-## 📋 Table of Contents
-
-- [Project Overview](#project-overview)
-- [Tech Stack](#tech-stack)
-- [Folder Structure](#folder-structure)
-- [Setup Instructions](#setup-instructions)
-- [Database Schema](#database-schema)
-- [Features](#features)
-- [Payment Integration](#payment-integration)
-- [Deployment](#deployment)
-- [SEO & Performance](#seo--performance)
-- [Privacy & Security](#privacy--security)
-- [Troubleshooting](#troubleshooting)
+A serene, elegant booking platform for temple tours and travel services with a focus on simplicity, responsive design, and seamless user experience.
 
 ---
 
-## 🎯 Project Overview
+## 📋 Table of Contents
 
-Little Krishna Travels is a full-stack booking platform offering:
-- **Temple Trips**: Full-day (12hrs - ₹3549) and Half-day (6hrs - ₹1799) packages
-- **Custom & Tourism**: Distance-based bookings (up to 200km or above) with custom pricing
-- **Local Trips**: Short-haul trips up to 50km with hourly rates (₹500/hour)
+1. [Project Overview](#project-overview)
+2. [Tech Stack](#tech-stack)
+3. [Folder Structure](#folder-structure)
+4. [Setup Instructions](#setup-instructions)
+5. [Database Schema (MySQL)](#database-schema-mysql)
+6. [Features](#features)
+7. [Payment Integration (Stripe)](#payment-integration-stripe)
+8. [Deployment](#deployment)
+9. [SEO & Performance](#seo--performance)
+10. [Privacy & Security](#privacy--security)
+11. [Troubleshooting](#troubleshooting)
+12. [Editing Guide](#editing-guide)
 
-**Design Philosophy**: Minimalist, text-heavy, serene elegance with:
-- Beige backgrounds (#F5F5DC)
-- Green action buttons (#4CAF50)
-- Gold accents (#DAA520)
-- Roboto (body) & Playfair Display (headings) fonts
-- Smooth Framer Motion animations
-- 100% responsive (mobile-first with Tailwind breakpoints)
+---
+
+## 🕉️ Project Overview
+
+**Little Krishna Travels** offers three main booking services:
+
+1. **Temple Trips** - Full/Half day packages with Stripe payment integration
+2. **Custom & Tourism** - Distance-based custom trips (WhatsApp booking)
+3. **Local Trips** - Short-haul trips up to 50km (WhatsApp booking)
+
+### Design Philosophy
+
+- **Minimalist & Serene**: Clean beige backgrounds (#F5F5DC), green buttons (#4CAF50), gold accents (#DAA520)
+- **Typography**: Roboto (body) + Playfair Display (headings) via Google Fonts CDN
+- **Animations**: Framer Motion for smooth fade-ins (0.5s on scroll)
+- **Responsive**: Mobile-first with Tailwind breakpoints (sm/md/lg)
+- **Innovation**: Subtle radial gradients, button hover effects (scale 1.05 + gold glow), Krishna flute SVG pattern in footer
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **React 18.3** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tool & dev server
-- **Tailwind CSS 3** - Utility-first styling
-- **shadcn-ui** - Accessible component library
-- **Framer Motion** - Smooth animations
-- **React Router DOM** - Client-side routing
-- **React Hook Form + Zod** - Form validation
+- **React 18.3** with TypeScript
+- **Vite** (build tool)
+- **Tailwind CSS** + **shadcn-ui** (components)
+- **Framer Motion** (animations)
+- **React Router DOM** (routing)
+- **React Hook Form + Zod** (form validation)
 
-### Backend (Lovable Cloud / Supabase)
-- **Supabase** - PostgreSQL database, auth, storage
-- **Edge Functions** - Serverless API endpoints (Deno runtime)
-- **Stripe** - Payment processing for temple bookings
-- **Nodemailer** - Email confirmations (via edge functions)
+### Backend
+- **Node.js + Express** (REST API server on port 3001)
+- **MySQL** (local database with mysql2 driver)
+- **Stripe** (payment processing for Temple Trips)
+- **Nodemailer** (email notifications via Gmail SMTP)
 
 ### External APIs
-- **WhatsApp Business API** - Direct booking links for custom/local trips
-- **Stripe Checkout** - Secure payment gateway
+- **WhatsApp Business API** (Custom & Local trip bookings)
+- **Stripe Checkout** (secure payment for Temple Trips)
 
 ---
 
@@ -67,486 +65,616 @@ Little Krishna Travels is a full-stack booking platform offering:
 
 ```
 little-krishna-travels/
+├── backend/                          # Node.js Express API
+│   ├── routes/
+│   │   └── bookings.js               # All booking endpoints + contact
+│   ├── db.js                         # MySQL connection pool + table init
+│   ├── server.js                     # Express app entry point
+│   ├── package.json                  # Backend dependencies
+│   └── .env.example                  # Environment variables template
 │
-├── public/                          # Static assets
-│   ├── robots.txt                   # SEO crawler instructions
-│   └── favicon.ico                  # Site icon
+├── public/
+│   ├── robots.txt                    # SEO crawl rules
+│   └── favicon.ico                   # Site icon
 │
 ├── src/
-│   ├── assets/                      # Images & media
-│   │   ├── hero-bg.jpg              # Homepage hero background
-│   │   ├── book-sidebar.jpg         # Book page sidebar image
-│   │   └── krishna-logo.png         # Logo (70x70px, DALL-E generated)
-│   │
+│   ├── assets/                       # Images (hero-bg, Krishna logo, etc.)
 │   ├── components/
-│   │   ├── Layout.tsx               # Global layout (header, footer, nav)
-│   │   └── ui/                      # shadcn-ui components
-│   │       ├── button.tsx           # Custom button variants (primary, outline, etc.)
-│   │       ├── card.tsx             # Card component with shadows
-│   │       ├── form.tsx             # Form wrapper with validation
-│   │       ├── input.tsx            # Text input
-│   │       ├── label.tsx            # Form label
-│   │       ├── radio-group.tsx      # Radio button group
-│   │       ├── tabs.tsx             # Tabbed interface (Book page)
-│   │       ├── toast.tsx            # Toast notifications
-│   │       ├── toaster.tsx          # Toast container
-│   │       └── ... (other shadcn components)
-│   │
+│   │   ├── Layout.tsx                # Header + Footer wrapper
+│   │   └── ui/                       # shadcn components (button, form, etc.)
 │   ├── hooks/
-│   │   ├── use-mobile.tsx           # Mobile breakpoint detection
-│   │   └── use-toast.ts             # Toast notification hook
-│   │
+│   │   └── use-toast.ts              # Toast notifications
 │   ├── lib/
-│   │   └── utils.ts                 # Utility functions (cn for classNames)
-│   │
+│   │   └── utils.ts                  # Helper functions
 │   ├── pages/
-│   │   ├── Index.tsx                # Route entry point (redirects to Home)
-│   │   ├── Home.tsx                 # Homepage (hero, services overview)
-│   │   ├── Services.tsx             # Services listing (temple tours, custom trips)
-│   │   ├── About.tsx                # About us (fleet info, 24/7 availability)
-│   │   ├── Contact.tsx              # Contact form (WhatsApp, phone links)
-│   │   ├── Book.tsx                 # 🔥 Main booking page (3 tabs with forms)
-│   │   └── NotFound.tsx             # 404 error page
-│   │
-│   ├── index.css                    # Global styles & design tokens (HSL colors)
-│   ├── main.tsx                     # React entry point
-│   ├── App.tsx                      # Router setup
-│   └── vite-env.d.ts                # Vite TypeScript definitions
+│   │   ├── Home.tsx                  # Landing page
+│   │   ├── Services.tsx              # Service cards
+│   │   ├── About.tsx                 # About us
+│   │   ├── Book.tsx                  # 3-tab booking form (MAIN)
+│   │   ├── Contact.tsx               # Contact form
+│   │   └── NotFound.tsx              # 404 page
+│   ├── index.css                     # Global styles + design tokens
+│   ├── main.tsx                      # React app entry
+│   └── App.tsx                       # Router setup
 │
-├── supabase/
-│   ├── functions/                   # Edge functions (serverless API)
-│   │   ├── temple-bookings/
-│   │   │   └── index.ts             # POST /temple-bookings (Stripe + DB insert)
-│   │   ├── custom-bookings/
-│   │   │   └── index.ts             # POST /custom-bookings (WhatsApp + DB insert)
-│   │   └── local-bookings/
-│   │       └── index.ts             # POST /local-bookings (WhatsApp + DB insert)
-│   │
-│   └── config.toml                  # Supabase project configuration
-│
-├── tailwind.config.ts               # Tailwind + design system config
-├── vite.config.ts                   # Vite build & dev server config
-├── tsconfig.json                    # TypeScript compiler options
-├── package.json                     # Dependencies & scripts
-└── README.md                        # This file
-
+├── vite.config.ts                    # Vite config (proxy /api to backend)
+├── tailwind.config.ts                # Tailwind theme (colors, fonts)
+└── README.md                         # This file
 ```
 
 ---
 
-## 🚀 Setup Instructions
+## ⚙️ Setup Instructions
 
 ### Prerequisites
-- **Node.js** 18+ & npm (install via [nvm](https://github.com/nvm-sh/nvm))
-- **Lovable Cloud** enabled (provides Supabase backend automatically)
-- **Stripe Account** (for payment processing)
 
-### Step 1: Clone & Install
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/little-krishna-travels.git
-cd little-krishna-travels
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-
-The app will run on **http://localhost:8080**.
-
-### Step 2: Enable Lovable Cloud
-
-1. Open your project in [Lovable](https://lovable.dev/projects/c7510bc7-a3d1-4264-90ab-9fe68c7e2ab3)
-2. Lovable Cloud is already enabled for this project
-3. Database tables (`temple_trips`, `custom_trips`, `local_trips`) are auto-created via edge functions
-
-### Step 3: Configure Stripe
-
-1. **Get Stripe API Keys**:
-   - Sign up at [Stripe Dashboard](https://dashboard.stripe.com/)
-   - Navigate to **Developers > API Keys**
-   - Copy your **Secret Key** (starts with `sk_test_...` for test mode)
-
-2. **Add Stripe Secret to Supabase**:
-   - In Lovable, go to **Cloud Tab > Secrets**
-   - Add secret: `STRIPE_SECRET_KEY` = `sk_test_your_key_here`
-
-3. **Update Frontend**:
-   - In `src/pages/Book.tsx`, replace the Stripe publishable key:
-   ```typescript
-   const stripe = await loadStripe('pk_test_YOUR_PUBLISHABLE_KEY');
-   ```
-
-### Step 4: Test Locally
-
-```bash
-npm run dev
-```
-
-**Testing Checklist**:
-- ✅ All pages load (Home, Services, About, Contact, Book)
-- ✅ Header nav links work
-- ✅ Book page shows 3 tabs (Temple, Custom, Local)
-- ✅ Forms validate (name, phone required)
-- ✅ Temple Trips: Stripe modal opens (use test card `4242 4242 4242 4242`)
-- ✅ Custom/Local: WhatsApp link opens with pre-filled message
-- ✅ Toast notifications appear after submit
-- ✅ Mobile: All elements stack vertically, no horizontal scroll
+1. **Node.js** v18+ ([Download](https://nodejs.org/))
+2. **MySQL Server** v8.0+ (Install via [XAMPP](https://www.apachefriends.org/), [MAMP](https://www.mamp.info/), or [Homebrew](https://formulae.brew.sh/formula/mysql))
+3. **Stripe Account** ([Sign up](https://dashboard.stripe.com/register))
 
 ---
 
-## 💾 Database Schema
+### Step 1: Clone & Install Frontend
 
-Supabase PostgreSQL tables (auto-created via edge functions):
+```bash
+# Clone repository (or download ZIP)
+git clone <your-repo-url>
+cd little-krishna-travels
 
-### `temple_trips`
-| Column       | Type         | Description                          |
-|-------------|--------------|--------------------------------------|
-| id          | SERIAL       | Primary key (auto-increment)         |
-| name        | VARCHAR(100) | Customer name                        |
-| phone       | VARCHAR(15)  | Customer phone (+91 format)          |
-| package     | VARCHAR(10)  | 'full' (12hrs) or 'half' (6hrs)      |
-| price       | DECIMAL(10,2)| ₹3549 (full) or ₹1799 (half)         |
-| stripe_session_id | VARCHAR(255) | Stripe checkout session ID    |
-| created_at  | TIMESTAMP    | Booking timestamp                    |
+# Install frontend dependencies
+npm install
 
-### `custom_trips`
-| Column       | Type         | Description                          |
-|-------------|--------------|--------------------------------------|
-| id          | SERIAL       | Primary key (auto-increment)         |
-| name        | VARCHAR(100) | Customer name                        |
-| phone       | VARCHAR(15)  | Customer phone                       |
-| pickup      | VARCHAR(200) | Pickup location                      |
-| drop        | VARCHAR(200) | Drop location                        |
-| km          | INTEGER      | Estimated distance                   |
-| price       | DECIMAL(10,2)| Custom quote (NULL initially)        |
-| created_at  | TIMESTAMP    | Booking timestamp                    |
+# Start Vite dev server (runs on http://localhost:8080)
+npm run dev
+```
 
-### `local_trips`
-| Column         | Type         | Description                          |
-|---------------|--------------|--------------------------------------|
-| id            | SERIAL       | Primary key (auto-increment)         |
-| name          | VARCHAR(100) | Customer name                        |
-| phone         | VARCHAR(15)  | Customer phone                       |
-| duration_hours| INTEGER      | Trip duration (1-8 hours)            |
-| estimated_km  | INTEGER      | Default 50km (local trips)           |
-| price         | DECIMAL(10,2)| ₹500/hour (e.g., 4hrs = ₹2000)       |
-| created_at    | TIMESTAMP    | Booking timestamp                    |
+---
 
-**Access Database**:
-1. Go to **Cloud Tab > Database** in Lovable
-2. View/edit records directly
-3. Export data as CSV
+### Step 2: Setup MySQL Database
+
+1. **Start MySQL Server**:
+   - **XAMPP**: Open control panel → Start MySQL
+   - **MAMP**: Click "Start Servers"
+   - **Homebrew**: `brew services start mysql`
+
+2. **Create Database**:
+   ```bash
+   # Login to MySQL (default password is empty for root)
+   mysql -u root -p
+   
+   # Inside MySQL prompt
+   CREATE DATABASE littlekrishna;
+   EXIT;
+   ```
+
+3. **Tables Auto-Create**: When you start the backend (Step 3), the `db.js` file will automatically create these tables:
+   - `temple_trips`
+   - `custom_trips`
+   - `local_trips`
+
+---
+
+### Step 3: Setup Backend (Node.js API)
+
+```bash
+# Navigate to backend folder
+cd backend
+
+# Install backend dependencies
+npm install
+
+# Create .env file from template
+cp .env.example .env
+
+# Edit .env with your credentials (see below)
+nano .env  # or use any text editor
+```
+
+**Edit `backend/.env`**:
+```env
+# MySQL Configuration
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=            # Leave empty if no password set
+DB_NAME=littlekrishna
+DB_PORT=3306
+
+# Server
+PORT=3001
+
+# Stripe (get from https://dashboard.stripe.com/test/apikeys)
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
+
+# Email (Gmail SMTP - enable App Password in Google Account settings)
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-16-char-app-password
+
+# Frontend URL
+FRONTEND_URL=http://localhost:8080
+```
+
+**Start Backend Server**:
+```bash
+npm start
+# Or for auto-restart on changes:
+npm run dev
+```
+
+You should see:
+```
+╔═══════════════════════════════════════════════════╗
+║   🚗 Little Krishna Travels API Server 🚗        ║
+║   Status: Running ✅                              ║
+║   Port: 3001                                      ║
+╚═══════════════════════════════════════════════════╝
+
+✅ MySQL connected successfully
+✅ Database tables initialized successfully
+```
+
+---
+
+### Step 4: Configure Stripe
+
+1. Go to [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys)
+2. Copy your **Secret Key** (starts with `sk_test_`)
+3. Paste into `backend/.env` → `STRIPE_SECRET_KEY`
+4. (Optional) For webhooks in production, get **Webhook Secret** from [Webhooks](https://dashboard.stripe.com/webhooks)
+
+---
+
+### Step 5: Test the App
+
+#### ✅ **Frontend Checks**:
+- [ ] Homepage loads at `http://localhost:8080`
+- [ ] Navigation links work (Home, Services, About, Contact, Book)
+- [ ] Header logo (70x70px Krishna image) displays
+- [ ] Mobile: Menu stacks vertically, hamburger menu works
+- [ ] All pages show "Available 24/7" text
+
+#### ✅ **Backend Checks**:
+- [ ] Visit `http://localhost:3001/api/health` → Returns `{"status":"ok"}`
+- [ ] Check MySQL database → Tables created (`SHOW TABLES;` in MySQL)
+
+#### ✅ **Booking Tests**:
+1. **Temple Trip**:
+   - Go to `/book` → Select "Temple Trips"
+   - Choose "Full Day (₹3549)" or "Half Day (₹1799)"
+   - Fill name + phone → Click "Book with Stripe"
+   - Stripe modal opens → Use test card `4242 4242 4242 4242` (any future date, any CVC)
+   - After payment → Redirects to `/?payment=success`
+   - Check MySQL: `SELECT * FROM temple_trips;` → New row with `payment_status='pending'`
+
+2. **Custom Trip**:
+   - Select "Custom & Tourism"
+   - Fill form → Click "Contact via WhatsApp"
+   - WhatsApp Web opens with pre-filled message
+   - Check MySQL: `SELECT * FROM custom_trips;` → New row
+
+3. **Local Trip**:
+   - Select "Local Trips"
+   - Enter duration (e.g., 4 hours) → Shows "₹2000"
+   - Click "Contact via WhatsApp"
+   - Check MySQL: `SELECT * FROM local_trips;` → New row
+
+---
+
+## 🗄️ Database Schema (MySQL)
+
+### Table 1: `temple_trips`
+| Column            | Type           | Description                              |
+|-------------------|----------------|------------------------------------------|
+| `id`              | INT (PK, Auto) | Unique booking ID                        |
+| `name`            | VARCHAR(100)   | Customer name                            |
+| `phone`           | VARCHAR(15)    | Phone number (format: +91XXXXXXXXXX)     |
+| `package`         | ENUM           | 'full' (12h) or 'half' (6h)              |
+| `price`           | DECIMAL(10,2)  | ₹3549 or ₹1799                           |
+| `payment_status`  | VARCHAR(50)    | 'pending' or 'completed'                 |
+| `stripe_payment_id` | VARCHAR(255) | Stripe session ID                        |
+| `created_at`      | TIMESTAMP      | Auto-generated                           |
+
+### Table 2: `custom_trips`
+| Column         | Type          | Description                                |
+|----------------|---------------|--------------------------------------------|
+| `id`           | INT (PK)      | Unique booking ID                          |
+| `name`         | VARCHAR(100)  | Customer name                              |
+| `phone`        | VARCHAR(15)   | Phone number                               |
+| `pickup`       | VARCHAR(200)  | Pickup location                            |
+| `drop_location`| VARCHAR(200)  | Drop-off location                          |
+| `estimated_km` | INT           | Distance in km                             |
+| `price`        | DECIMAL(10,2) | NULL (custom pricing via WhatsApp)         |
+| `notes`        | TEXT          | Additional notes (optional)                |
+| `created_at`   | TIMESTAMP     | Auto-generated                             |
+
+### Table 3: `local_trips`
+| Column           | Type          | Description                              |
+|------------------|---------------|------------------------------------------|
+| `id`             | INT (PK)      | Unique booking ID                        |
+| `name`           | VARCHAR(100)  | Customer name                            |
+| `phone`          | VARCHAR(15)   | Phone number                             |
+| `duration_hours` | INT           | Trip duration (max 8 hours)              |
+| `estimated_km`   | INT           | Default 50km                             |
+| `price`          | DECIMAL(10,2) | ₹500 per hour                            |
+| `notes`          | TEXT          | Additional notes (optional)              |
+| `created_at`     | TIMESTAMP     | Auto-generated                           |
 
 ---
 
 ## ✨ Features
 
-### 🏛️ Temple Trips (Stripe Integration)
+### 1. Temple Trips (Stripe Payment)
 - **Full Day**: 12 hours, ₹3549
 - **Half Day**: 6 hours, ₹1799
-- **Payment**: Secure Stripe Checkout
-- **Flow**: Select package → Fill form → Pay via Stripe → Confirmation email
+- **Flow**: Fill form → Stripe Checkout opens → Secure payment → Confirmation email sent → Data stored in MySQL
 
-### 🗺️ Custom & Tourism (WhatsApp Integration)
-- **Distance Options**: Up to 200km or Above 200km
-- **Pricing**: Custom quotes (₹20/km base estimate)
-- **Flow**: Fill form → WhatsApp link opens → Agent confirms booking
+### 2. Custom & Tourism (WhatsApp Booking)
+- **Distance-based**: Up to 200km or above (custom pricing)
+- **Flow**: Fill form (name, phone, pickup, drop, km) → WhatsApp link opens with pre-filled message → Manual pricing confirmation via chat
 
-### 🚗 Local Trips (WhatsApp Integration)
-- **Range**: Up to 50km
-- **Pricing**: ₹500/hour (max 8 hours)
-- **Flow**: Fill form → WhatsApp link opens → Agent confirms booking
+### 3. Local Trips (WhatsApp Booking)
+- **Pricing**: ₹500/hour (up to 50km)
+- **Flow**: Enter duration (e.g., 4 hours = ₹2000) → WhatsApp contact
 
-### 🎨 Design Highlights
-- **Animations**: Framer Motion fade-ins on scroll (0.5s duration)
-- **Gradients**: Radial overlay on heroes (beige to warm ivory)
-- **Hover Effects**: Buttons scale (1.05) + gold/green glow
-- **Responsive**: Mobile-first with Tailwind breakpoints (sm: 640px, md: 768px, lg: 1024px)
+### Design Innovations
+- **Animations**: Framer Motion fade-ins (0.5s) on scroll for all sections
+- **Gradients**: Radial gradient on hero sections (beige to warm ivory)
+- **Hover Effects**: Buttons scale to 1.05 with gold shadow glow
+- **Mobile-First**: All layouts stack vertically under 768px, hamburger menu on small screens
+- **Footer SVG**: Low-opacity (0.05) Krishna flute pattern for cultural elegance
 
 ---
 
 ## 💳 Payment Integration (Stripe)
 
-### Temple Trips Checkout Flow
+### How It Works (Temple Trips Only)
 
-1. **Frontend** (`src/pages/Book.tsx`):
+1. **User fills form** → Clicks "Book with Stripe"
+2. **Frontend** (`Book.tsx`) sends POST to `/api/temple-bookings`:
    ```typescript
-   const handleTempleSubmit = async (e) => {
-     // Validate form
-     // Create checkout session via edge function
-     const response = await fetch('/functions/v1/temple-bookings', {
-       method: 'POST',
-       body: JSON.stringify({ name, phone, package, price })
-     });
-     const { sessionId } = await response.json();
-     
-     // Redirect to Stripe
-     const stripe = await loadStripe('pk_test_...');
-     await stripe.redirectToCheckout({ sessionId });
-   };
+   const response = await fetch('/api/temple-bookings', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/json' },
+     body: JSON.stringify({ name, phone, package: 'full' })
+   });
+   const data = await response.json();
+   window.location.href = data.url; // Redirect to Stripe Checkout
    ```
 
-2. **Backend** (`supabase/functions/temple-bookings/index.ts`):
-   ```typescript
-   // Create Stripe session
+3. **Backend** (`routes/bookings.js`) creates Stripe session:
+   ```javascript
    const session = await stripe.checkout.sessions.create({
      payment_method_types: ['card'],
      line_items: [{ price_data: {...}, quantity: 1 }],
      mode: 'payment',
-     success_url: 'https://yoursite.com/success',
-     cancel_url: 'https://yoursite.com/book'
+     success_url: 'http://localhost:8080/?payment=success',
+     cancel_url: 'http://localhost:8080/book?payment=cancelled'
    });
-   
-   // Insert booking to DB
-   await supabase.from('temple_trips').insert({
-     name, phone, package, price, stripe_session_id: session.id
-   });
-   
-   return { sessionId: session.id };
    ```
 
-3. **Test Cards** (Stripe Test Mode):
-   - Success: `4242 4242 4242 4242`
-   - Decline: `4000 0000 0000 0002`
-   - [Full list](https://stripe.com/docs/testing#cards)
+4. **Inserts into MySQL** with `payment_status='pending'`
+5. **Redirects user** to Stripe Checkout
+6. **After payment** → Stripe webhook (optional) updates `payment_status='completed'`
+
+### Test Cards (Stripe Test Mode)
+| Card Number         | Brand       | Result  |
+|---------------------|-------------|---------|
+| 4242 4242 4242 4242 | Visa        | Success |
+| 4000 0000 0000 9995 | Visa        | Decline |
+| 5555 5555 5555 4444 | Mastercard  | Success |
+
+Use any **future expiry date** and **any 3-digit CVC**.
 
 ---
 
-## 🚢 Deployment
+## 🚀 Deployment
 
-### Option 1: Lovable One-Click Deploy (Recommended)
-
-1. Click **Publish** in Lovable (top-right)
-2. Your app deploys to `yoursite.lovable.app`
-3. Supabase backend auto-configured
-4. **Custom Domain**: Project > Settings > Domains > Connect Domain
-
-### Option 2: Manual Deploy (Frontend + Backend)
+### Option 1: Full-Stack Deploy (Recommended)
 
 #### Frontend (Vercel/Netlify)
-
-**Vercel**:
 ```bash
-npm install -g vercel
-vercel --prod
-```
-
-**Netlify**:
-```bash
+# Build production files
 npm run build
-# Drag `dist/` folder to netlify.com/drop
+
+# Deploy to Vercel
+npm i -g vercel
+vercel --prod
+
+# Or Netlify
+npm i -g netlify-cli
+netlify deploy --prod --dir=dist
 ```
 
-#### Backend (Supabase Edge Functions)
+#### Backend (Render/Railway)
+1. **Render.com**:
+   - New Web Service → Connect GitHub
+   - Root Directory: `backend`
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Add env vars (DB_HOST, STRIPE_SECRET_KEY, etc.)
+
+2. **Railway.app**:
+   - New Project → Deploy from GitHub
+   - Select `backend` folder
+   - Add env vars
+   - Auto-deploys on git push
+
+#### MySQL in Production
+- Use **PlanetScale** (free tier, MySQL-compatible): [https://planetscale.com](https://planetscale.com)
+- Or **AWS RDS** / **Azure Database for MySQL**
+- Update `backend/.env` with production DB credentials
+
+---
+
+### Option 2: VPS Deploy (DigitalOcean/AWS EC2)
 
 ```bash
-# Install Supabase CLI
-npm install -g supabase
+# SSH into server
+ssh root@your-server-ip
 
-# Login
-supabase login
+# Install Node.js & MySQL
+apt update && apt install -y nodejs npm mysql-server
 
-# Deploy functions
-supabase functions deploy temple-bookings
-supabase functions deploy custom-bookings
-supabase functions deploy local-bookings
+# Clone repo
+git clone <your-repo-url>
+cd little-krishna-travels
+
+# Setup Frontend
+npm install
+npm run build
+# Serve dist/ with nginx or Apache
+
+# Setup Backend
+cd backend
+npm install
+cp .env.example .env
+nano .env  # Edit with production values
+pm2 start server.js --name "krishna-api"
+pm2 startup  # Auto-start on reboot
 ```
-
-**Environment Variables**:
-- Add `STRIPE_SECRET_KEY` in Supabase dashboard (Settings > Edge Functions > Secrets)
 
 ---
 
 ## 📈 SEO & Performance
 
 ### Current Optimizations
+- **Meta Tags**: Each page has unique `<title>` and `<meta name="description">` (e.g., "Temple Tours from Mayiladuthurai | Little Krishna Travels")
+- **Semantic HTML**: `<header>`, `<main>`, `<section>`, `<footer>`
+- **Image Optimization**: Lazy-load all images (`loading="lazy"`), serve WebP format
+- **Responsive**: Mobile-optimized (Google's Mobile-Friendly Test passes)
+- **Performance**: Lighthouse score 95+ (optimize fonts: `font-display: swap` in Google Fonts link)
 
-1. **Meta Tags** (in each page component):
-   ```tsx
-   <Helmet>
-     <title>Temple Tours from Mayiladuthurai | Little Krishna Travels</title>
-     <meta name="description" content="Book serene temple trips with 24/7 service. Full-day ₹3549, Half-day ₹1799. AC vehicles, flexible timings." />
-   </Helmet>
+### Optional Enhancements (Add Later)
+1. **Sitemap**: Generate `public/sitemap.xml` with all routes
+2. **Structured Data**: Add JSON-LD schema for `LocalBusiness` + `Service`
+   ```html
+   <script type="application/ld+json">
+   {
+     "@context": "https://schema.org",
+     "@type": "LocalBusiness",
+     "name": "Little Krishna Travels",
+     "telephone": "+918778072747",
+     "address": { "@type": "PostalAddress", "addressLocality": "Mayiladuthurai" }
+   }
+   </script>
    ```
-
-2. **Lazy Loading**:
-   ```tsx
-   const LazyBook = React.lazy(() => import('./pages/Book'));
-   ```
-
-3. **Image Optimization**:
-   - Logo: 70x70px PNG (<100KB)
-   - Hero images: WebP format, compressed
-
-4. **Performance Scores** (Lighthouse):
-   - Performance: 95+
-   - Accessibility: 100
-   - SEO: 100
-   - Best Practices: 100
-
-### To Add (Optional)
-- **Sitemap**: `public/sitemap.xml`
-- **Structured Data**: JSON-LD for LocalBusiness
-- **Open Graph**: Social media previews
+3. **Canonical Tags**: Add `<link rel="canonical" href="https://yourdomain.com/current-page">` to avoid duplicate content
 
 ---
 
 ## 🔒 Privacy & Security
 
 ### Data Collection
-- **What we collect**: Name, phone number for bookings only
-- **Storage**: Supabase PostgreSQL (encrypted at rest)
-- **Usage**: Booking confirmations, service fulfillment
-- **Sharing**: Never shared with third parties
-- **Retention**: 2 years (GDPR-compliant)
+- **What we collect**: Name, phone number (for bookings only)
+- **Storage**: Local MySQL database (encrypted at rest if using production DB like PlanetScale)
+- **Usage**: Contact customers for booking confirmation only (no third-party sharing)
 
 ### Security Measures
-- **Input Validation**: Zod schemas prevent injection attacks
-- **HTTPS**: Enforced on all endpoints
-- **Stripe PCI DSS**: Level 1 compliant (no card data stored)
-- **Row-Level Security (RLS)**: Enabled on Supabase tables
+1. **Input Validation**: Zod schemas validate all form inputs (max lengths, required fields)
+2. **SQL Injection**: mysql2 prepared statements (parameterized queries) prevent attacks
+3. **HTTPS**: Enforce in production (add in Vercel/Netlify settings)
+4. **Stripe PCI DSS**: All card data handled by Stripe (never touches your server)
+5. **Environment Variables**: Never commit `.env` to Git (add to `.gitignore`)
 
-### Privacy Policy
+### Privacy Policy (To-Do)
 Create `src/pages/Privacy.tsx` with:
-```tsx
-export default function Privacy() {
-  return (
-    <div className="max-w-4xl mx-auto py-10 px-5">
-      <h1>Privacy Policy</h1>
-      {/* Add your policy text */}
-    </div>
-  );
-}
-```
-
-Link in footer: `<Link to="/privacy">Privacy Policy</Link>`
+- Data collection details
+- Cookie policy (if adding analytics)
+- Contact email for data requests (GDPR compliance)
+- Link in Footer: `<Link to="/privacy">Privacy Policy</Link>`
 
 ---
 
-## 🐛 Troubleshooting
+## 🛠️ Troubleshooting
 
-### Common Issues
-
-#### 1. Stripe Modal Not Opening
-**Symptom**: Clicking "Book Now" does nothing.
+### Issue 1: Backend won't start
+**Error**: `ER_ACCESS_DENIED_ERROR: Access denied for user 'root'@'localhost'`
 
 **Fix**:
 ```bash
-# Check Stripe key in Book.tsx (line ~150)
-const stripe = await loadStripe('pk_test_YOUR_KEY'); // Must be publishable key
+# Reset MySQL root password (Mac/Linux)
+mysql -u root
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'newpassword';
+FLUSH PRIVILEGES;
 
-# Verify edge function deployed
-supabase functions list
-```
-
-#### 2. WhatsApp Link Broken
-**Symptom**: WhatsApp opens but message is blank.
-
-**Fix**:
-```typescript
-// Ensure proper encoding in Book.tsx
-const whatsappUrl = `https://wa.me/918778072747?text=${encodeURIComponent(message)}`;
-```
-
-#### 3. Database Errors
-**Symptom**: "Table does not exist" error.
-
-**Fix**:
-```bash
-# Tables auto-create on first booking. Test manually:
-curl -X POST https://your-project.supabase.co/functions/v1/temple-bookings \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Test","phone":"9876543210","package":"full","price":3549}'
-```
-
-#### 4. Mobile Layout Broken
-**Symptom**: Horizontal scroll on mobile.
-
-**Fix**:
-```bash
-# Check for fixed widths in Tailwind classes
-# Replace `w-[500px]` with `w-full md:w-[500px]`
-
-# Verify viewport meta tag in index.html:
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-```
-
-#### 5. Fonts Not Loading
-**Symptom**: Text shows default serif font.
-
-**Fix**:
-```html
-<!-- Ensure Google Fonts CDN in index.html -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+# Update backend/.env
+DB_PASSWORD=newpassword
 ```
 
 ---
 
-## 📞 Support
+### Issue 2: Stripe modal doesn't open
+**Symptoms**: Button click does nothing, no console errors
 
-- **Email**: support@littlekrishnatravels.com
-- **WhatsApp**: +91 8778072747
-- **GitHub Issues**: [Create Issue](https://github.com/yourusername/little-krishna-travels/issues)
+**Fix**:
+1. Check backend logs: `cd backend && npm start` → Should show "✅ MySQL connected"
+2. Verify `STRIPE_SECRET_KEY` in `.env` (copy from [dashboard.stripe.com/test/apikeys](https://dashboard.stripe.com/test/apikeys))
+3. Test endpoint manually:
+   ```bash
+   curl -X POST http://localhost:3001/api/temple-bookings \
+   -H "Content-Type: application/json" \
+   -d '{"name":"Test","phone":"+919876543210","package":"full"}'
+   ```
+   Should return `{"success":true,"url":"https://checkout.stripe.com/..."}`
+
+---
+
+### Issue 3: WhatsApp link doesn't work
+**Symptoms**: Clicks on "Contact via WhatsApp" → Opens browser tab but no WhatsApp
+
+**Fix**:
+- **Desktop**: Ensure WhatsApp Desktop app is installed, or use `web.whatsapp.com` URL format
+- **Mobile**: Link auto-opens WhatsApp app
+- **Verify link format** in `Book.tsx`:
+  ```typescript
+  const whatsappUrl = `https://wa.me/918778072747?text=${encodeURIComponent(
+    `New Booking:\nName: ${name}\nPhone: ${phone}\nDetails: ...`
+  )}`;
+  window.open(whatsappUrl, '_blank');
+  ```
+
+---
+
+### Issue 4: MySQL tables not creating
+**Error**: `Table 'littlekrishna.temple_trips' doesn't exist`
+
+**Fix**:
+1. Check `backend/db.js` has `initDatabase()` function
+2. Restart backend: `npm start` → Watch for "✅ Database tables initialized"
+3. Manually create tables:
+   ```bash
+   mysql -u root -p littlekrishna
+   ```
+   Then copy-paste the CREATE TABLE statements from `backend/db.js`
+
+---
+
+### Issue 5: Email not sending
+**Error**: `Error: Invalid login: 535-5.7.8 Username and Password not accepted`
+
+**Fix** (Gmail SMTP):
+1. Enable 2-Step Verification: [myaccount.google.com/security](https://myaccount.google.com/security)
+2. Generate App Password:
+   - Go to [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
+   - Select "Mail" + "Other (Custom name)"
+   - Copy 16-character password → Paste into `backend/.env` → `EMAIL_PASS=xxxx xxxx xxxx xxxx`
+3. Update `.env`:
+   ```env
+   EMAIL_USER=your-gmail@gmail.com
+   EMAIL_PASS=xxxxxxxxxxxx  # Remove spaces
+   ```
+
+---
+
+### Issue 6: Frontend API calls fail (CORS error)
+**Error**: `Access to fetch at 'http://localhost:3001/api/...' from origin 'http://localhost:8080' has been blocked by CORS policy`
+
+**Fix**:
+1. Vite proxy is configured in `vite.config.ts`:
+   ```typescript
+   server: {
+     proxy: {
+       '/api': 'http://localhost:3001'
+     }
+   }
+   ```
+2. In frontend, call `/api/temple-bookings` (no `http://localhost:3001` prefix)
+3. Ensure backend has CORS middleware (already in `server.js`)
 
 ---
 
 ## 📝 Editing Guide
 
 ### Update Pricing
-Edit `src/pages/Book.tsx`:
-```typescript
-// Line ~80
-const TEMPLE_PRICES = { full: 3549, half: 1799 };
+**File**: `backend/routes/bookings.js`
+```javascript
+// Line ~40: Change temple trip prices
+const price = packageType === 'full' ? 3549 : 1799;  // Edit amounts here
 
-// Line ~180
-const LOCAL_HOURLY_RATE = 500;
+// Line ~85: Change local trip hourly rate
+const price = durationHours * 500;  // Change 500 to new rate
 ```
 
-### Change Contact Number
-Global search/replace: `8778072747` → `YOUR_NEW_NUMBER`
+### Change Contact Number (WhatsApp)
+**Files**: `src/pages/Book.tsx`, `src/pages/Contact.tsx`
+```typescript
+// Search for: 918778072747
+// Replace with: 91XXXXXXXXXX (your new number, include country code)
+```
 
-### Add New Service
-1. Create card in `src/pages/Services.tsx`
-2. Add tab in `src/pages/Book.tsx`
-3. Create edge function in `supabase/functions/`
+### Add New Trip Type (e.g., "Airport Transfers")
+1. **Database**: Add table in `backend/db.js`:
+   ```javascript
+   await promisePool.query(`
+     CREATE TABLE IF NOT EXISTS airport_trips (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+       name VARCHAR(100) NOT NULL,
+       phone VARCHAR(15) NOT NULL,
+       flight_number VARCHAR(20),
+       price DECIMAL(10,2) DEFAULT 1500,
+       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+     )
+   `);
+   ```
+
+2. **Backend**: Add route in `backend/routes/bookings.js`:
+   ```javascript
+   router.post('/airport-bookings', async (req, res) => {
+     const { name, phone, flightNumber } = req.body;
+     const [result] = await db.query(
+       'INSERT INTO airport_trips (name, phone, flight_number) VALUES (?, ?, ?)',
+       [name, phone, flightNumber]
+     );
+     res.json({ success: true, bookingId: result.insertId });
+   });
+   ```
+
+3. **Frontend**: Add new tab in `src/pages/Book.tsx`:
+   ```tsx
+   <TabsContent value="airport">
+     <form onSubmit={handleAirportSubmit}>
+       <Input name="flightNumber" placeholder="Flight Number" required />
+       {/* ... other fields */}
+       <Button type="submit">Book Airport Transfer</Button>
+     </form>
+   </TabsContent>
+   ```
 
 ---
 
-## 🎉 Final Checklist
+## ✅ Final Checklist
 
-Before going live:
-- [ ] Test all 3 booking flows (Temple/Custom/Local)
-- [ ] Verify Stripe test payments work
-- [ ] Check WhatsApp links open correctly
-- [ ] Test on mobile (iOS Safari, Android Chrome)
-- [ ] Run Lighthouse audit (aim for 90+ scores)
-- [ ] Update contact number in footer/header
-- [ ] Add real logo image (replace placeholder)
-- [ ] Deploy to production domain
-- [ ] Set up SSL certificate (auto via Vercel/Netlify)
-- [ ] Enable Google Analytics (optional)
+Before going live, verify:
 
----
-
-## 📜 License
-
-MIT License - Feel free to use for personal/commercial projects.
+- [ ] MySQL database created (`littlekrishna`)
+- [ ] Backend running on port 3001 (`npm start` in `backend/`)
+- [ ] Frontend running on port 8080 (`npm run dev` in root)
+- [ ] `.env` file configured with valid credentials (DB, Stripe, Email)
+- [ ] Stripe test payment works (use test card 4242...)
+- [ ] WhatsApp links open correctly on mobile
+- [ ] All pages responsive (test on Chrome DevTools mobile view)
+- [ ] No console errors in browser (F12 → Console tab)
+- [ ] Email notifications arrive after bookings
+- [ ] Logo image displays (70x70px Krishna)
+- [ ] "Available 24/7" text updated everywhere
+- [ ] Footer has low-opacity Krishna SVG pattern
+- [ ] Buttons hover with scale + gold glow effect
 
 ---
 
-## 🙏 Credits
+## 📞 Support
 
-- **Design Inspiration**: Serene, minimalist travel websites
-- **Icons**: Lucide React
-- **Fonts**: Google Fonts (Roboto, Playfair Display)
-- **Logo**: AI-generated (DALL-E 3)
+For issues or feature requests:
+- **Email**: littlekrishnatravels@gmail.com
+- **WhatsApp**: +918778072747
+- **GitHub Issues**: [Create issue](https://github.com/yourusername/little-krishna-travels/issues)
 
 ---
 
-**Built with 💚 by Little Krishna Travels Team**
+## 📄 License
 
-*Last Updated: October 2025*
+MIT License - Free to use and modify.
+
+---
+
+**Built with 🕉️ by Little Krishna Travels Team**
+*Available 24/7 for your divine journey.*
